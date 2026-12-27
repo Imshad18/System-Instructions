@@ -1,0 +1,7 @@
+// node build.mjs : puts src/ together into index.html and game.js. world/ and ai/ are loaded when needed.
+import { build } from 'esbuild'; import { readFileSync as r, writeFileSync as w, readdirSync as d } from 'fs';
+const F = 'node_modules/@fontsource-variable/', face = (n, f, wt) => `@font-face{font-family:"${n}";src:url(data:font/woff2;base64,${r(F + f).toString('base64')}) format("woff2");font-weight:${wt};font-display:block}`;
+const css = face('Bricolage Grotesque Variable', 'bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2', '200 800') + face('Sometype Mono Variable', 'sometype-mono/files/sometype-mono-latin-wght-normal.woff2', '400 700') + r('src/style.css', 'utf8');
+const src = ["import * as THREE from 'three';", ...d('src').filter(f => /^\d\d-.*\.js$/.test(f)).sort().map(f => r('src/' + f, 'utf8')), 'if (/still|touch|dev/.test(location.hash)) Object.assign(window, { GAME, PL, UI, R, IN, SND, SAVE, STORE, GUARDS, GUARD, MODELS, FLOW, HUD, Talk, ApiBrain, LocalBrain, V3, step, pack, unpack, discord, markdown, T3 }); boot();'].join('\n');
+await build({ stdin: { contents: src, resolveDir: '.', loader: 'js' }, bundle: true, minify: true, format: 'esm', target: 'es2022', outfile: 'game.js', legalComments: 'none', external: ['./ai/*'] });
+w('index.html', r('src/page.html', 'utf8').replace('/*CSS*/', () => css)); console.log('index.html', (r('index.html').length / 1e3 | 0) + ' KB, game.js', (r('game.js').length / 1e3 | 0) + ' KB');

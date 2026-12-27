@@ -1,0 +1,18 @@
+{
+  "name": "system-instructions",
+  "version": "1.0.0",
+  "description": "Talk your way past eight real AI guards. By Shadab.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "langs": "node tools/langs.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.1",
+    "@fontsource-variable/sometype-mono": "^6.0.0",
+    "@wllama/wllama": "^4.1.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}
