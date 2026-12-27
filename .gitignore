@@ -1,0 +1,9 @@
+node_modules
+_view.html
+_three.js
+_t.html
+tools/world/out
+tools/world/bake
+tools/world/raw
+*.gguf
+tools/world/bake.log
