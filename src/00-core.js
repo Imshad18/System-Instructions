@@ -1,0 +1,7 @@
+// Small helpers used everywhere
+const T3 = THREE, V3 = (x = 0, y = 0, z = 0) => new T3.Vector3(x, y, z), clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, lerp = (a, b, t) => a + (b - a) * t, ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, damp = (a, b, k, dt) => lerp(a, b, 1 - Math.exp(-k * dt)), $ = s => document.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const STORE = { get(k, d) { try { const v = JSON.parse(localStorage.getItem('si.' + k)); return v ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('si.' + k, JSON.stringify(v)); } catch { } } };
+const TOUCH = matchMedia('(pointer:coarse)').matches || /touch/.test(location.hash), STILL = /still/.test(location.hash), QS = { low: { px: .75, refl: 0, msaa: 0, tex: 2 }, mid: { px: 1, refl: .4, msaa: 2, tex: 8 }, high: { px: 1.25, refl: .5, msaa: 4, tex: 16 }, ultra: { px: 2, refl: .75, msaa: 4, tex: 16 } };
+
+const R32 = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const wait = ms => STILL ? Promise.resolve() : new Promise(r => setTimeout(r, ms)), uid = () => Math.random().toString(36).slice(2, 10);
