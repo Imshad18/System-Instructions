@@ -48,6 +48,8 @@ The guards think on your own device, for free. Your words stay there.
 
 The game looks at the device and suggests one. The model loads once and stays in the browser. You can walk around while it loads.
 
+No 3D on the machine at all? Then the game shows still pictures of the rooms, and the guards work the same. You can also pick this in Settings.
+
 With your own key, the messages go to the address you typed in, and nowhere else. The key is kept only if you tick the box.
 
 For Ollama: start it with `OLLAMA_ORIGINS=*` and pick a model that can use tools.
